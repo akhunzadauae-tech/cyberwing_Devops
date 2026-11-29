@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberwing.pk | DevOps, CCNA and Cybersecurity Institute, Lahore</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #0f0a1f; color: #e8e4f5; line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 6px 8%; background: #160f2e; position: sticky; top: 0; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: #a78bfa; }
+    nav a { color: #e8e4f5; text-decoration: none; margin-left: 24px; }
+    nav a:hover { color: #a78bfa; }
+    .hero { text-align: center; padding: 120px 8%; background: linear-gradient(135deg, #1e1245, #4c1d95); }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 16px; }
+    .hero p { max-width: 640px; margin: 0 auto 28px; color: #d4cbf5; }
+    .btn { display: inline-block; padding: 14px 32px; background: #8b5cf6; color: white; text-decoration: none; border-radius: 8px; }
+    .btn:hover { background: #7c3aed; }
+    section { padding: 80px 8%; }
+    section h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; color: #a78bfa; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card { background: #1b1338; padding: 28px; border-radius: 12px; border: 1px solid #2e2158; }
+    .card h3 { margin-bottom: 10px; color: #c4b5fd; }
+    .alt { background: #160f2e; }
+    footer { text-align: center; padding: 30px 8%; background: #0a0615; color: #9b92c4; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Cyberwing.pk</div>
+    <div style="font-size:1.3rem;font-weight:bold;color:#c4b5fd;text-align:center;">Abdul Rehman <span style="font-size:0.85rem;font-weight:normal;color:#e8e4f5;">DevOps and Cloud Engineer</span></div>
+    <nav>
+      <a href="#courses">Courses</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Launch Your Career in DevOps, Networking and Cybersecurity</h1>
+    <p>Hands-on training in Lahore, built around real cloud labs, real pipelines and real networks.</p>
+    <a class="btn" href="#contact">Enroll Now</a>
+  </div>
+
+  <section id="courses">
+    <h2>Our Courses</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>DevOps and Cloud</h3>
+        <p>Docker, Jenkins, CI/CD pipelines, AWS, Prometheus and Grafana, taught by building and deploying real projects.</p>
+      </div>
+      <div class="card">
+        <h3>CCNA</h3>
+        <p>Routing, switching, IP addressing and network security, with lab practice to prepare you for the Cisco exam.</p>
+      </div>
+      <div class="card">
+        <h3>Cybersecurity</h3>
+        <p>Ethical hacking, threat detection and defensive security, from fundamentals to practical hands-on skills.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="alt">
+    <h2>Why Choose Us</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Practical Labs</h3>
+        <p>Every topic is learned by doing, on real servers and real tools.</p>
+      </div>
+      <div class="card">
+        <h3>Industry Skills</h3>
+        <p>The curriculum follows what employers in the cloud and security field are hiring for.</p>
+      </div>
+      <div class="card">
+        <h3>Based in Lahore</h3>
+        <p>Learn in person with instructors and classmates close to home.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Visit Us</h3>
+        <p>Cyberwing.pk Institute, Lahore, Pakistan</p>
+      </div>
+      <div class="card">
+        <h3>Backend Status</h3>
+        <p>Server check: <span id="status">checking...</span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Cyberwing.pk. Built and deployed by Abdul Rehman, DevOps and Cloud Engineer.</p>
+  </footer>
+
+  <script>
+    fetch('/api/health')
+      .then(r => r.json())
+      .then(d => document.getElementById('status').textContent = d.status)
+      .catch(() => document.getElementById('status').textContent = 'unreachable');
+  </script>
+</body>
+</html>
